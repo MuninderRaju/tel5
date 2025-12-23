@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Telugu Mock Test - Part 5 (Hard Level)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fce4ec; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #c2185b, #e91e63); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #f8bbd0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f48fb1; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #c2185b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #fce4ec; border-color: #c2185b; }
+        #submit-btn { width: 100%; padding: 15px; background: #c2185b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #c2185b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: తెలుగు మెథడాలజీ & వ్యాకరణం</h1>
+        <p>Part 5: కఠిన స్థాయి - అన్వయ ప్రశ్నలు (Hard Level Application)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #880e4f; font-size: 1.2rem;">సమయం: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">సమాధానాలు సమర్పించు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #c2185b;">తెలుగు Part 5 పూర్తయింది!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">రీస్టార్ట్</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "భాషా నైపుణ్యాలలో 'ఉత్పాదక నైపుణ్యాలు' (Productive Skills) అని వేటిని అంటారు?", options: ["శ్రవణం, పఠనం", "భాషణం, లేఖనం", "శ్రవణం, భాషణం", "పఠనం, లేఖనం"], correct: 1 },
+        { q: "ప్రాథమిక స్థాయిలో ఒక ఉపాధ్యాయుడు పద్య బోధన చేసేటప్పుడు అనుసరించాల్సిన ఉత్తమ పద్ధతి ఏది?", options: ["ప్రతి పదార్థ పద్ధతి", "తాత్పర్య పద్ధతి", "ఖండ పద్ధతి", "పూర్ణ పద్ధతి (పద్యం మొత్తాన్ని రాగయుక్తంగా పాడటం)"], correct: 3 },
+        { q: "విద్యార్థి ఒక అపరిచిత గద్యాన్ని చదివి, దాని సారాంశాన్ని తన సొంత మాటల్లో రాయగలిగితే, అది ఏ విద్యా ప్రమాణం?", options: ["విషయ అవగాహన", "సృజనాత్మకత", "వ్యక్తీకరణ - సృజనాత్మకత", "ప్రశంస"], correct: 2 },
+        { q: "పఠన దోషాలను సవరించడానికి ఉపాధ్యాయుడు చేసే పఠనం ఏది?", options: ["మౌన పఠనం", "ఆదర్శ పఠనం", "ప్రకాశ పఠనం", "అనుపఠనం"], correct: 1 },
+        { q: "పిల్లల భాషా సామర్థ్యాలను నిరంతరం అంచనా వేయడానికి 'నిర్మాణాత్మక మూల్యాంకనం' (FA) లో కీలకమైన సాధనం?", options: ["పిల్లల భాగస్వామ్యం - ప్రతిస్పందనలు", "రాత అంశాలు", "ప్రాజెక్టు పనులు", "పైవన్నీ"], correct: 3 },
+        { q: "శ్రవణ నైపుణ్యం పెంపొందించడానికి తరగతి గదిలో చేయాల్సిన అత్యుత్తమ కృత్యం?", options: ["బొమ్మలు గీయించడం", "కథలు చెప్పి ప్రశ్నలు అడగడం", "కాపీ రైటింగ్ రాయించడం", "మౌనంగా చదివించడం"], correct: 1 },
+        { q: "'వాగర్థావివ సంపృక్తౌ' - అని భాషా ప్రాముఖ్యతను చెప్పిన కవి?", options: ["నన్నయ", "కాళిదాసు", "భర్తృహరి", "తిక్కన"], correct: 1 },
+        { q: "లేఖన నైపుణ్యంలో 'అక్షర దోషాలను' నివారించడానికి చేసే కృత్యం ఏది?", options: ["మౌన పఠనం", "శ్రుతలేఖనం (Dictation)", "వార్తా పఠనం", "అభినయ గేయం"], correct: 1 },
+        { q: "'చిలుకల పలుకులు' - ఏ సమాసం?", options: ["షష్ఠీ తత్పురుష", "ఉపమాన పూర్వపద కర్మధారయ", "ద్వంద్వ సమాసం", "రూపక సమాసం"], correct: 1 },
+        { q: "'రాముని వల్ల లోకము సుఖించును' - ఇక్కడ 'వల్ల' అనేది ఏ విభక్తి?", options: ["తృతీయ", "చతుర్థి", "పంచమి", "సప్తమి"], correct: 2 },
+        { q: "'ప్రేక్షకుడు' - ఈ పదాన్ని విడదీయగా వచ్చే రూపం?", options: ["ప్ర + ఇక్షకుడు", "ప్ర + ఈక్షకుడు", "ప్రే + క్షకుడు", "ప్రే + ఈక్షకుడు"], correct: 1 },
+        { q: "'వృద్ది సంధి' సూత్రం ప్రకారం 'అ' కారానికి 'ఓ, ఔ' లు పరమైతే ఏమి వస్తుంది?", options: ["ఓ", "ఔ", "అర్", "ఏ"], correct: 1 },
+        { q: "'నటయశస్సు' - సంధి పేరు?", options: ["రుగాగమ సంధి", "పుంవflow సంధి", "విసర్గ సంధి", "సవర్ణదీర్ఘ సంధి"], correct: 2 },
+        { q: "'సంశ్లేషాక్షరం' ఉన్న పదాన్ని గుర్తించండి?", options: ["అమ్మ", "కృష్ణ", "రాష్ట్రం", "చక్రం"], correct: 2 },
+        { q: "'అర్ధాలంకారాలు' దేనిపై ఆధారపడి ఉంటాయి?", options: ["శబ్దం మీద", "అర్థం మీద", "అక్షరం మీద", "పైవన్నీ"], correct: 1 },
+        { q: "'మత్తేభం' పద్యంలో యతి స్థానం ఎన్నో అక్షరం?", options: ["10", "11", "13", "14"], correct: 3 },
+        { q: "'శార్దూలం' పద్యంలో ప్రతి పాదానికి ఎన్ని అక్షరాలు ఉంటాయి?", options: ["19", "20", "21", "22"], correct: 0 },
+        { q: "'ఉత్పలమాల' పద్యంలో వచ్చే గణాలు వరుసగా?", options: ["నజభజజజర", "భరణభభరవ", "మసజసతతగ", "సభరనమయవ"], correct: 1 },
+        { q: "విద్యా ప్రమాణాలు - 2 'భాషాపరమైన అంశాలు/వ్యాకరణం' ప్రాథమిక స్థాయిలో దేని ద్వారా బోధించాలి?", options: ["సూత్రాల ద్వారా", "ఉదాహరణల ద్వారా (ఆగమన పద్ధతి)", "బట్టీ పట్టడం ద్వారా", "నిగమన పద్ధతి"], correct: 1 },
+        { q: "ఒక విద్యార్థి పద్యంలోని ప్రాసను గుర్తిస్తున్నాడు. అంటే అతను ఏ నైపుణ్యాన్ని సాధించాడు?", options: ["గ్రహణ నైపుణ్యం", "భాషాభిరుచి/ప్రశంస", "సృజనాత్మకత", "లేఖనం"], correct: 1 },
+        { q: "'కవిసమయాలు' అంటే ఏమిటి?", options: ["కవి రాసే సమయం", "కావ్యాల్లో కవులు పాటించే కొన్ని సంప్రదాయాలు", "పద్య కాలం", "అలంకారాల సమయం"], correct: 1 },
+        { q: "'మకుటం' లేని శతకం ఏది?", options: ["సుమతీ శతకం", "వేమన శతకం", "దాశరథీ శతకం", "భాస్కర శతకం (గమనిక: దాదాపు అన్ని శతకాలకు మకుటం ఉంటుంది, కానీ కొన్ని ఆధునిక కవితలకు ఉండదు. ప్రశ్న లోతు గమనించండి)"], correct: 0 },
+        { q: "'శబ్దార్థ స్వరూపౌ కావ్యమ్' అన్నది ఎవరు?", options: ["భామహుడు", "దండి", "విశ్వనాథుడు", "వామనుడు"], correct: 0 },
+        { q: "'చంపకమాల' లో యతి స్థానం ఎన్నో అక్షరం?", options: ["10", "11", "13", "14"], correct: 1 },
+        { q: "పిల్లల రాత పనిని దిద్దేటప్పుడు ఉపాధ్యాయుడు ప్రధానంగా చూడాల్సింది?", options: ["అందమైన రాత", "భావ వ్యక్తీకరణ మరియు దోష రహితం", "పేజీల సంఖ్య", "రంగుల వాడకం"], correct: 1 },
+        { q: "'నిష్కామము' విడదీయగా వచ్చే రూపం?", options: ["నిష్ + కామము", "నిః + కామము", "నిస్ + కామము", "నిషి + కామము"], correct: 1 },
+        { q: "'శ్రీమంతుడు' ఏ సమాసం?", options: ["షష్ఠీ తత్పురుష", "ద్వితీయా తత్పురుష", "తృతీయ తత్పురుష", "కర్మధారయ"], correct: 0 },
+        { q: "'మౌన పఠనం' వల్ల విద్యార్థిలో ఏ సామర్థ్యం పెరుగుతుంది?", options: ["ఉచ్చారణ", "రాగం", "అవగాహన (Comprehension)", "దృశ్య నైపుణ్యం"], correct: 2 },
+        { q: "భాషా బోధనలో 'క్రీడా పద్ధతి'ని (Play-way method) ఎందుకు వాడతారు?", options: ["పిల్లలు అలసిపోకుండా ఉండటానికి", "అభ్యసనం సహజంగా, ఆనందంగా జరగడానికి", "సిలబస్ తగ్గించడానికి", "టీచర్ కి పని తగ్గడానికి"], correct: 1 },
+        { q: "'అయ్యో! ఎంత పని జరిగింది' - ఇది ఏ రకమైన వాక్యం?", options: ["ప్రశ్నార్థక వాక్యం", "ఆశ్చర్యార్థక వాక్యం", "అనుమత్యర్థక వాక్యం", "ప్రార్థనార్థక వాక్యం"], correct: 1 }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `సమయం: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>ప్రశ్న ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
